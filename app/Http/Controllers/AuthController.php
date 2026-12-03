@@ -31,7 +31,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard'))
+        return redirect()->route('dashboard')
             ->with('success', 'Login berhasil. Selamat datang di KursusKu!');
     }
 
@@ -49,10 +49,13 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
+        // Semua akun yang mendaftar sendiri otomatis menjadi operator.
+        // Role admin hanya diberikan secara manual oleh pengelola.
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'role' => 'operator',
         ]);
 
         Auth::login($user);
@@ -68,7 +71,7 @@ class AuthController extends Controller
         return view('auth.dashboard');
     }
 
-    // PROFILE
+    // PROFIL
     public function profile()
     {
         return view('auth.profile');
@@ -92,7 +95,7 @@ class AuthController extends Controller
         return view('auth.forgot-password');
     }
 
-    // PROSES GANTI PASSWORD LANGSUNG
+    // PROSES GANTI PASSWORD
     public function sendResetLink(Request $request)
     {
         $validated = $request->validate([

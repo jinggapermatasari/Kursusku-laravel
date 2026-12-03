@@ -3,11 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\ParticipantController;
 use App\Http\Controllers\AuthController;
 
 
 // ==========================================
-// HALAMAN BERANDA
+// HALAMAN BERANDA (PUBLIK)
 // ==========================================
 
 Route::get('/', function () {
@@ -54,29 +55,23 @@ Route::get('/', function () {
 
 Route::middleware('guest')->group(function () {
 
-    // LOGIN
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.process');
 
-
-    // REGISTER
     Route::get('/register', [AuthController::class, 'showRegister'])
         ->name('register');
 
     Route::post('/register', [AuthController::class, 'register'])
         ->name('register.store');
 
-
-    // LUPA PASSWORD - GANTI PASSWORD LANGSUNG
     Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])
         ->name('password.request');
 
     Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])
         ->name('password.email');
-
 });
 
 
@@ -86,25 +81,19 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    // DASHBOARD
     Route::get('/dashboard', [AuthController::class, 'dashboard'])
         ->name('dashboard');
 
-
-    // PROFIL
     Route::get('/profil', [AuthController::class, 'profile'])
         ->name('profile');
 
-
-    // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
-
 });
 
 
 // ==========================================
-// PENDAFTARAN KURSUS
+// PENDAFTARAN KURSUS (PUBLIK)
 // ==========================================
 
 Route::get('/pendaftaran', [EnrollmentController::class, 'create'])
@@ -118,15 +107,7 @@ Route::post('/pendaftaran', [EnrollmentController::class, 'store'])
 
 
 // ==========================================
-// LAPORAN ENROLLMENT
-// ==========================================
-
-Route::get('/enrollments', [EnrollmentController::class, 'index'])
-    ->name('enrollments.index');
-
-
-// ==========================================
-// CEK KETERSEDIAAN KURSI
+// CEK KETERSEDIAAN KURSI (PUBLIK)
 // ==========================================
 
 Route::get('/courses/{course}/availability', [EnrollmentController::class, 'availability'])
@@ -134,10 +115,78 @@ Route::get('/courses/{course}/availability', [EnrollmentController::class, 'avai
 
 
 // ==========================================
-// PENGELOLAAN KURSUS (CRUD)
+// PENDAFTARAN INTERNAL (MEETING 12)
+// KHUSUS ADMIN DAN OPERATOR
 // ==========================================
 
-Route::resource('courses', CourseController::class);
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::get('/pendaftaran-internal', [EnrollmentController::class, 'createInternal'])
+        ->name('enrollments.internal.create');
+
+    Route::post('/pendaftaran-internal', [EnrollmentController::class, 'storeInternal'])
+        ->name('enrollments.internal.store');
+
+});
+
+
+// ==========================================
+// LAPORAN PENDAFTARAN
+// ADMIN DAN OPERATOR
+// ==========================================
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::get('/enrollments', [EnrollmentController::class, 'index'])
+        ->name('enrollments.index');
+
+});
+
+
+// ==========================================
+// PENGELOLAAN KURSUS
+// ADMIN DAN OPERATOR
+// ==========================================
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::resource('courses', CourseController::class)
+        ->except(['destroy']);
+
+});
+
+
+// ==========================================
+// HAPUS KURSUS
+// KHUSUS ADMIN
+// ==========================================
+
+Route::delete('/courses/{course}', [CourseController::class, 'destroy'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('courses.destroy');
+
+
+// ==========================================
+// PENGELOLAAN PESERTA
+// ADMIN DAN OPERATOR
+// ==========================================
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::resource('participants', ParticipantController::class)
+        ->except(['destroy']);
+
+});
+
+
+// ==========================================
+// HAPUS PESERTA
+// KHUSUS ADMIN
+// ==========================================
+
+Route::delete('/participants/{participant}', [ParticipantController::class, 'destroy'])
+    ->middleware(['auth', 'role:admin'])
+    ->name('participants.destroy');
 
 
 // ==========================================

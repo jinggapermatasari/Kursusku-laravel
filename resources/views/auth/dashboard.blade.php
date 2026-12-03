@@ -161,6 +161,16 @@
         overflow-wrap: anywhere;
     }
 
+    .role-label {
+        display: inline-block;
+        padding: 5px 13px;
+        border-radius: 20px;
+        background: #f8edf0;
+        color: #800020 !important;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
     /* RESPONSIVE */
 
     @media (max-width: 850px) {
@@ -188,7 +198,6 @@
     }
 </style>
 
-
 <div class="dashboard-page">
     <div class="dashboard-container">
 
@@ -210,7 +219,6 @@
             </p>
 
         </div>
-
 
         <!-- MENU UTAMA -->
         <h3 class="dashboard-section-title">
@@ -235,23 +243,21 @@
 
             </a>
 
-
-            <!-- PENDAFTARAN -->
-            <a href="{{ route('enrollments.create') }}" class="dashboard-card">
+            <!-- PENDAFTARAN KURSUS -->
+            <a href="{{ url('/pendaftaran') }}" class="dashboard-card">
 
                 <div class="dashboard-icon">📝</div>
 
                 <h4>Pendaftaran Kursus</h4>
 
                 <p>
-                    Daftarkan dirimu pada kursus pilihan
+                    Daftarkan peserta pada kursus pilihan
                     dan mulai pengalaman belajar baru.
                 </p>
 
                 <span class="dashboard-link">Daftar Sekarang →</span>
 
             </a>
-
 
             <!-- MULAI BELAJAR -->
             <a href="{{ route('belajar') }}" class="dashboard-card">
@@ -269,7 +275,6 @@
 
             </a>
 
-
             <!-- DATA PENDAFTARAN -->
             <a href="{{ route('enrollments.index') }}" class="dashboard-card">
 
@@ -286,6 +291,21 @@
 
             </a>
 
+            <!-- DATA PESERTA -->
+            <a href="{{ route('participants.index') }}" class="dashboard-card">
+
+                <div class="dashboard-icon">👥</div>
+
+                <h4>Data Peserta</h4>
+
+                <p>
+                    Kelola informasi peserta, lihat foto,
+                    dan periksa riwayat kursus peserta.
+                </p>
+
+                <span class="dashboard-link">Lihat Peserta →</span>
+
+            </a>
 
             <!-- PROFIL -->
             <a href="{{ route('profile') }}" class="dashboard-card">
@@ -302,7 +322,6 @@
                 <span class="dashboard-link">Lihat Profil →</span>
 
             </a>
-
 
             <!-- BERANDA -->
             <a href="{{ route('home') }}" class="dashboard-card">
@@ -322,7 +341,6 @@
 
         </div>
 
-
         <!-- INFORMASI AKUN -->
         <div class="dashboard-profile">
 
@@ -336,6 +354,13 @@
             <div class="profile-info">
                 <span>Email</span>
                 <span>{{ auth()->user()->email }}</span>
+            </div>
+
+            <div class="profile-info">
+                <span>Role Akun</span>
+                <span class="role-label">
+                    {{ ucfirst(auth()->user()->role ?? 'operator') }}
+                </span>
             </div>
 
             <div class="profile-info">

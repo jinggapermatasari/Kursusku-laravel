@@ -73,7 +73,7 @@
     </div>
 </section>
 
-{{-- KURSUS SECTION --}}
+{{-- KURSUS SECTION DI BERANDA --}}
 <section class="section courses" id="kursus">
     <div class="container">
         <div class="section-heading">

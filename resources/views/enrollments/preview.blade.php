@@ -20,7 +20,7 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
 
-            <div class="card shadow-sm">
+            <div class="card shadow-sm border-0">
                 <div class="card-body p-4 p-md-5">
 
                     <h3 class="fw-bold mb-4"
@@ -30,7 +30,7 @@
 
                     {{-- DATA PESERTA --}}
                     <div class="mb-4">
-                        <label class="form-label">
+                        <label class="form-label fw-semibold">
                             Nama Lengkap
                         </label>
 
@@ -41,7 +41,7 @@
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label">
+                        <label class="form-label fw-semibold">
                             Alamat Email
                         </label>
 
@@ -51,9 +51,31 @@
                         </div>
                     </div>
 
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Nomor Telepon
+                        </label>
+
+                        <div class="p-3 rounded"
+                             style="background: #fff5f8;">
+                            {{ $formData['phone'] ?? '-' }}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Foto Peserta
+                        </label>
+
+                        <div class="p-3 rounded"
+                             style="background: #fff5f8;">
+                            {{ $photoName ?? 'Tidak ada foto yang diunggah' }}
+                        </div>
+                    </div>
+
                     {{-- DATA KURSUS --}}
                     <div class="mb-4">
-                        <label class="form-label">
+                        <label class="form-label fw-semibold">
                             Program Kursus
                         </label>
 
@@ -64,7 +86,7 @@
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label">
+                        <label class="form-label fw-semibold">
                             Kapasitas Kursus
                         </label>
 
@@ -76,9 +98,8 @@
 
                     {{-- INFORMASI --}}
                     <div class="alert alert-info">
-                        Silakan periksa kembali data kamu.
-                        Tekan tombol Simpan Pendaftaran jika
-                        seluruh informasi sudah benar.
+                        Periksa kembali data sebelum menyimpan
+                        pendaftaran.
                     </div>
 
                     {{-- SIMPAN PENDAFTARAN --}}
@@ -96,8 +117,16 @@
                                value="{{ $formData['email'] }}">
 
                         <input type="hidden"
+                               name="phone"
+                               value="{{ $formData['phone'] ?? '' }}">
+
+                        <input type="hidden"
                                name="course_id"
                                value="{{ $formData['course_id'] }}">
+
+                        <input type="hidden"
+                               name="temp_photo"
+                               value="{{ $tempPhoto ?? '' }}">
 
                         <div class="d-grid gap-3">
 

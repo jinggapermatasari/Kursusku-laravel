@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
-    // Menampilkan kursus dengan pencarian, filter status, dan pagination
+    // Menampilkan daftar kursus
     public function index(Request $request)
     {
         $search = trim((string) $request->query('q'));
@@ -34,16 +34,20 @@ class CourseController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('courses.index', compact('courses', 'search', 'status'));
+        return view('courses.index', compact(
+            'courses',
+            'search',
+            'status'
+        ));
     }
 
-    // Menampilkan form tambah kursus
+    // Form tambah kursus
     public function create()
     {
         return view('courses.create');
     }
 
-    // Menyimpan kursus baru
+    // Menyimpan kursus
     public function store(StoreCourseRequest $request)
     {
         Course::create($request->validated());
@@ -53,19 +57,19 @@ class CourseController extends Controller
             ->with('success', 'Kursus berhasil ditambahkan!');
     }
 
-    // Menampilkan detail kursus
+    // Detail kursus
     public function show(Course $course)
     {
         return view('courses.show', compact('course'));
     }
 
-    // Menampilkan form edit kursus
+    // Form edit kursus
     public function edit(Course $course)
     {
         return view('courses.edit', compact('course'));
     }
 
-    // Memperbarui data kursus
+    // Memperbarui kursus
     public function update(
         UpdateCourseRequest $request,
         Course $course
@@ -77,9 +81,16 @@ class CourseController extends Controller
             ->with('success', 'Kursus berhasil diperbarui!');
     }
 
-    // Menghapus kursus
+    // Menghapus kursus (KHUSUS ADMIN)
     public function destroy(Course $course)
     {
+        // Pastikan hanya Admin yang bisa menghapus
+        abort_unless(
+            auth()->user()?->isAdmin(),
+            403,
+            'Hanya Admin yang boleh menghapus kursus.'
+        );
+
         if ($course->enrollments()->exists()) {
             return redirect()
                 ->route('courses.index')

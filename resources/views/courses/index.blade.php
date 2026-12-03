@@ -12,7 +12,7 @@
     }
 
     .course-container {
-        max-width: 1000px;
+        max-width: 1100px;
         margin: auto;
         padding: 0 18px;
     }
@@ -26,7 +26,7 @@
     }
 
     .course-header h2 {
-        font-size: 21px;
+        font-size: 25px;
         font-weight: 700;
         margin-bottom: 6px;
     }
@@ -41,11 +41,10 @@
         background: white;
         border: 1px solid #eadde1;
         border-radius: 12px;
-        padding: 18px;
+        padding: 20px;
         box-shadow: 0 4px 15px rgba(80, 20, 40, .05);
     }
 
-    /* FORM SEARCH DAN FILTER */
     .filter-form {
         display: flex;
         flex-wrap: wrap;
@@ -76,7 +75,7 @@
         box-sizing: border-box;
         border: 1px solid #d9c4cc;
         border-radius: 7px;
-        padding: 9px 11px;
+        padding: 10px 11px;
         font-size: 12px;
         color: #49343b;
         background: white;
@@ -118,9 +117,9 @@
 
     .btn-reset:hover {
         background: #f7e8ed;
+        color: #701c35;
     }
 
-    /* TABEL KURSUS */
     .course-table {
         width: 100%;
         border-collapse: collapse;
@@ -130,17 +129,18 @@
     .course-table th {
         background: #701c35;
         color: white;
-        padding: 10px 9px;
+        padding: 12px 10px;
         text-align: left;
         font-size: 12px;
         white-space: nowrap;
     }
 
     .course-table td {
-        padding: 11px 9px;
+        padding: 12px 10px;
         border-bottom: 1px solid #eee3e7;
         color: #49343b;
         font-size: 12px;
+        vertical-align: middle;
     }
 
     .course-table tr:hover td {
@@ -153,12 +153,11 @@
         white-space: nowrap;
     }
 
-    /* STATUS */
     .course-status {
         display: inline-block;
         background: #e8f5ed;
         color: #247345;
-        padding: 4px 9px;
+        padding: 5px 10px;
         border-radius: 20px;
         font-size: 11px;
         font-weight: 600;
@@ -174,12 +173,11 @@
         color: #b42318;
     }
 
-    /* TOMBOL */
     .btn-add {
         display: inline-block;
         background: white;
         color: #701c35;
-        padding: 9px 14px;
+        padding: 10px 15px;
         border-radius: 7px;
         text-decoration: none;
         font-size: 12px;
@@ -196,12 +194,12 @@
     .btn-delete {
         display: inline-block;
         border: none;
-        padding: 5px 9px;
+        padding: 6px 9px;
         border-radius: 5px;
         text-decoration: none;
         font-size: 11px;
         cursor: pointer;
-        margin-bottom: 3px;
+        margin: 2px;
     }
 
     .btn-detail {
@@ -219,7 +217,6 @@
         color: #b42318;
     }
 
-    /* DATA KOSONG */
     .empty-data {
         text-align: center;
         padding: 28px;
@@ -230,14 +227,12 @@
         overflow-x: auto;
     }
 
-    /* INFORMASI PAGINATION */
     .pagination-info {
         color: #8a737b;
         font-size: 12px;
         margin-top: 15px;
     }
 
-    /* PAGINATION CUSTOM */
     .pagination-wrapper {
         display: flex;
         justify-content: center;
@@ -285,7 +280,6 @@
         cursor: not-allowed;
     }
 
-    /* RESPONSIVE */
     @media (max-width: 600px) {
         .course-header {
             padding: 18px;
@@ -326,8 +320,8 @@
                 align-items:center; gap:12px; flex-wrap:wrap;">
 
                 <div>
-                    <h2>Manajemen Kursus</h2>
-                    <p>Kelola daftar kursus yang tersedia di KursusKu.</p>
+                    <h2>Daftar Kursus</h2>
+                    <p>Kelola dan lihat seluruh data kursus KursusKu.</p>
                 </div>
 
                 <a href="{{ route('courses.create') }}" class="btn-add">
@@ -354,15 +348,15 @@
 
         <div class="course-card">
 
-            <h3 style="color:#701c35;margin:0;font-size:17px;">
-                Daftar Kursus
+            <h3 style="color:#701c35;margin:0;font-size:20px;font-weight:700;">
+                Data Kursus
             </h3>
 
             <p style="color:#8a737b;font-size:12px;margin:5px 0;">
-                Informasi kursus, biaya, kuota, dan jadwal.
+                Informasi kode, nama kursus, biaya, kuota, jadwal, dan status.
             </p>
 
-            {{-- FORM SEARCH DAN FILTER --}}
+            {{-- FORM PENCARIAN DAN FILTER --}}
             <form action="{{ route('courses.index') }}"
                   method="GET"
                   class="filter-form">
@@ -409,19 +403,17 @@
                 <a href="{{ route('courses.index') }}" class="btn-reset">
                     Reset
                 </a>
-
             </form>
 
-            {{-- PEMBUNGKUS HASIL AJAX --}}
+            {{-- HASIL KURSUS --}}
             <div id="course-results">
 
-                {{-- TABEL KURSUS --}}
                 <div class="table-responsive">
                     <table class="course-table">
 
                         <thead>
                             <tr>
-                                <th>No</th>
+                                <th>No.</th>
                                 <th>Kode</th>
                                 <th>Nama Kursus</th>
                                 <th>Biaya</th>
@@ -452,11 +444,11 @@
                                     </td>
 
                                     <td style="white-space:nowrap;">
-                                        Rp{{ number_format($course->fee, 0, ',', '.') }}
+                                        Rp {{ number_format($course->fee, 0, ',', '.') }}
                                     </td>
 
                                     <td style="white-space:nowrap;">
-                                        {{ $course->quota }} kursi
+                                        {{ $course->quota }} peserta
                                     </td>
 
                                     <td style="white-space:nowrap;">
@@ -473,7 +465,6 @@
                                         </span>
                                     </td>
 
-                                    {{-- TOMBOL CRUD --}}
                                     <td style="white-space:nowrap;">
 
                                         <a href="{{ route('courses.show', $course->id) }}"
@@ -486,18 +477,21 @@
                                             Edit
                                         </a>
 
-                                        <form action="{{ route('courses.destroy', $course->id) }}"
-                                              method="POST"
-                                              style="display:inline;"
-                                              onsubmit="return confirm('Yakin ingin menghapus kursus ini?')">
+                                        {{-- HANYA ADMINISTRATOR YANG BISA HAPUS --}}
+                                        @if(auth()->check() && auth()->user()->isAdmin())
+                                            <form action="{{ route('courses.destroy', $course->id) }}"
+                                                  method="POST"
+                                                  style="display:inline;"
+                                                  onsubmit="return confirm('Yakin ingin menghapus kursus ini?')">
 
-                                            @csrf
-                                            @method('DELETE')
+                                                @csrf
+                                                @method('DELETE')
 
-                                            <button type="submit" class="btn-delete">
-                                                Hapus
-                                            </button>
-                                        </form>
+                                                <button type="submit" class="btn-delete">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        @endif
 
                                     </td>
                                 </tr>
@@ -527,28 +521,21 @@
                     </div>
                 @endif
 
-                {{-- PAGINATION CUSTOM --}}
+                {{-- PAGINATION --}}
                 @if($courses->hasPages())
                     <div class="pagination-wrapper">
 
-                        {{-- PREVIOUS --}}
                         @if($courses->onFirstPage())
-                            <span class="pagination-disabled"
-                                  aria-disabled="true">
-                                &laquo;
-                            </span>
+                            <span class="pagination-disabled">&laquo;</span>
                         @else
-                            <a href="{{ $courses->previousPageUrl() }}"
-                               aria-label="Halaman sebelumnya">
+                            <a href="{{ $courses->previousPageUrl() }}">
                                 &laquo;
                             </a>
                         @endif
 
-                        {{-- NOMOR HALAMAN --}}
                         @foreach($courses->getUrlRange(1, $courses->lastPage()) as $page => $url)
                             @if($page == $courses->currentPage())
-                                <span class="pagination-active"
-                                      aria-current="page">
+                                <span class="pagination-active">
                                     {{ $page }}
                                 </span>
                             @else
@@ -558,30 +545,23 @@
                             @endif
                         @endforeach
 
-                        {{-- NEXT --}}
                         @if($courses->hasMorePages())
-                            <a href="{{ $courses->nextPageUrl() }}"
-                               aria-label="Halaman berikutnya">
+                            <a href="{{ $courses->nextPageUrl() }}">
                                 &raquo;
                             </a>
                         @else
-                            <span class="pagination-disabled"
-                                  aria-disabled="true">
-                                &raquo;
-                            </span>
+                            <span class="pagination-disabled">&raquo;</span>
                         @endif
 
                     </div>
                 @endif
 
             </div>
-            {{-- AKHIR PEMBUNGKUS HASIL AJAX --}}
-
         </div>
     </div>
 </div>
 
-{{-- AJAX SEARCH, FILTER, PAGINATION, DAN RESET --}}
+{{-- AJAX SEARCH, FILTER, PAGINATION --}}
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.querySelector('.filter-form');
@@ -597,7 +577,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let timer;
 
-    // Mengambil hasil kursus melalui AJAX
     function loadCourses(url, updateHistory = true) {
         fetch(url, {
             headers: {
@@ -628,13 +607,10 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch(error => {
             console.error('AJAX Error:', error);
-
-            // Jika AJAX gagal, gunakan navigasi biasa
             window.location.href = url;
         });
     }
 
-    // Membentuk URL pencarian dan filter
     function getSearchUrl() {
         const params = new URLSearchParams();
 
@@ -652,16 +628,12 @@ document.addEventListener('DOMContentLoaded', function () {
         return form.action + '?' + params.toString();
     }
 
-    // Ketika form Cari dikirim
     form.addEventListener('submit', function (event) {
         event.preventDefault();
-
         clearTimeout(timer);
-
         loadCourses(getSearchUrl());
     });
 
-    // Pencarian otomatis dengan jeda 300 milidetik
     searchInput.addEventListener('input', function () {
         clearTimeout(timer);
 
@@ -670,27 +642,21 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 300);
     });
 
-    // Filter status otomatis
     statusInput.addEventListener('change', function () {
         clearTimeout(timer);
-
         loadCourses(getSearchUrl());
     });
 
-    // Pagination tanpa reload halaman
     results.addEventListener('click', function (event) {
         const link = event.target.closest('.pagination-wrapper a');
 
         if (link) {
             event.preventDefault();
-
             clearTimeout(timer);
-
             loadCourses(link.href);
         }
     });
 
-    // Tombol Reset
     if (resetButton) {
         resetButton.addEventListener('click', function (event) {
             event.preventDefault();
@@ -704,7 +670,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Mendukung tombol Back dan Forward browser
     window.addEventListener('popstate', function () {
         const params = new URLSearchParams(window.location.search);
 

@@ -24,6 +24,7 @@
         <div class="collapse navbar-collapse" id="mainNavbar">
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
 
+                <!-- BERANDA -->
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
                        href="{{ route('home') }}">
@@ -31,24 +32,31 @@
                     </a>
                 </li>
 
+                <!-- KURSUS: LANGSUNG KE DAFTAR KURSUS -->
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}#kursus">
+                    <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}"
+                       href="{{ route('courses.index') }}">
                         Kursus
                     </a>
                 </li>
 
+                <!-- TENTANG -->
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}#tentang">
+                    <a class="nav-link {{ request()->routeIs('home') && request()->is('/') ? '' : '' }}"
+                       href="{{ route('home') }}#tentang">
                         Tentang
                     </a>
                 </li>
 
+                <!-- KEUNGGULAN -->
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}#keunggulan">
+                    <a class="nav-link"
+                       href="{{ route('home') }}#keunggulan">
                         Keunggulan
                     </a>
                 </li>
 
+                <!-- PENDAFTARAN -->
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('enrollments.*') ? 'active' : '' }}"
                        href="{{ route('enrollments.create') }}">
@@ -64,15 +72,19 @@
                     </a>
                 </li>
 
-                <!-- LOGIN / PROFIL -->
+                <!-- LOGIN / PROFIL / DATA PESERTA -->
                 @guest
+
                     <li class="nav-item mt-2 mt-lg-0">
                         <a class="btn-login"
                            href="{{ route('login') }}">
                             Login
                         </a>
                     </li>
+
                 @else
+
+                    <!-- PROFIL -->
                     <li class="nav-item mt-2 mt-lg-0">
                         <a class="btn-login"
                            href="{{ route('profile') }}">
@@ -80,6 +92,15 @@
                         </a>
                     </li>
 
+                    <!-- DATA PESERTA -->
+                    <li class="nav-item mt-2 mt-lg-0">
+                        <a class="btn-login {{ request()->routeIs('participants.*') ? 'active' : '' }}"
+                           href="{{ route('participants.index') }}">
+                            Data Peserta
+                        </a>
+                    </li>
+
+                    <!-- LOGOUT -->
                     <li class="nav-item mt-2 mt-lg-0">
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
@@ -88,6 +109,7 @@
                             </button>
                         </form>
                     </li>
+
                 @endguest
 
             </ul>

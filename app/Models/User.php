@@ -16,11 +16,6 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -29,19 +24,15 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Memeriksa apakah pengguna adalah Admin.
-     */
+    // Memeriksa Admin
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
 
-    /**
-     * Memeriksa apakah pengguna adalah User.
-     */
-    public function isUser(): bool
+    // Memeriksa Operator
+    public function isOperator(): bool
     {
-        return $this->role === 'user';
+        return $this->role === 'operator';
     }
 }

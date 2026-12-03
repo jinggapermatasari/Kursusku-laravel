@@ -12,6 +12,7 @@ class Participant extends Model
         'name',
         'email',
         'phone',
+        'photo',
     ];
 
     // Relasi ke Enrollment
@@ -20,7 +21,7 @@ class Participant extends Model
         return $this->hasMany(Enrollment::class);
     }
 
-    // Relasi ke Course melalui tabel enrollments
+    // Relasi ke Course
     public function courses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class, 'enrollments')
