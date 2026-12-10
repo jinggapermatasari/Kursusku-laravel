@@ -121,6 +121,108 @@
         margin-top: 20px;
     }
 
+    /* Pencarian dan filter */
+    .filter-form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .filter-input,
+    .filter-select {
+        border: 1px solid #ead5dc;
+        border-radius: 9px;
+        padding: 10px 13px;
+        color: #38232a;
+        background: white;
+        min-height: 42px;
+    }
+
+    .filter-input {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .filter-select {
+        min-width: 150px;
+    }
+
+    .btn-search {
+        background: #800020;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 17px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .btn-search:hover {
+        background: #590018;
+        color: white;
+    }
+
+    .btn-reset {
+        display: inline-flex;
+        align-items: center;
+        background: #f4f0f1;
+        color: #59464d;
+        border: 1px solid #e5dadd;
+        border-radius: 9px;
+        padding: 10px 15px;
+        text-decoration: none;
+    }
+
+    .btn-reset:hover {
+        background: #eae1e4;
+        color: #38232a;
+    }
+
+    /* Tombol Export */
+    .export-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .btn-export {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 15px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .2s ease;
+    }
+
+    .btn-export-csv {
+        background: #edf7ef;
+        color: #24743a;
+        border: 1px solid #cce8d2;
+    }
+
+    .btn-export-csv:hover {
+        background: #dcefe0;
+        color: #185b2b;
+    }
+
+    .btn-export-pdf {
+        background: #fff0f0;
+        color: #a3212b;
+        border: 1px solid #f0cfd2;
+    }
+
+    .btn-export-pdf:hover {
+        background: #fce0e2;
+        color: #80151e;
+    }
+
     @media (max-width: 768px) {
         .report-container {
             padding: 15px;
@@ -128,6 +230,10 @@
 
         .report-card {
             padding: 15px;
+        }
+
+        .export-actions {
+            justify-content: flex-start;
         }
     }
 </style>
@@ -145,6 +251,12 @@
         </div>
     @endif
 
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
     <div class="report-card">
 
         <div class="report-info">
@@ -154,6 +266,52 @@
                 Total Pendaftaran:
                 {{ method_exists($enrollments, 'total') ? $enrollments->total() : $enrollments->count() }}
             </span>
+        </div>
+
+        {{-- Form pencarian dan filter --}}
+        <form action="{{ route('enrollments.index') }}"
+              method="GET"
+              class="filter-form">
+
+            <input
+                type="text"
+                name="q"
+                class="filter-input"
+                placeholder="Cari nama peserta, email, atau kursus..."
+                value="{{ $search ?? request('q') }}"
+            >
+
+            <select name="status" class="filter-select">
+                <option value="">Semua Status</option>
+                <option value="registered"
+                    {{ ($status ?? request('status')) === 'registered' ? 'selected' : '' }}>
+                    Terdaftar
+                </option>
+            </select>
+
+            <button type="submit" class="btn-search">
+                Cari
+            </button>
+
+            <a href="{{ route('enrollments.index') }}" class="btn-reset">
+                Reset
+            </a>
+        </form>
+
+        {{-- Tombol Export --}}
+        <div class="export-actions">
+            <a href="{{ route('enrollments.export.csv', request()->query()) }}"
+               class="btn-export btn-export-csv">
+                <span>↓</span>
+                Export CSV
+            </a>
+
+            <a href="{{ route('enrollments.export.pdf', request()->query()) }}"
+               class="btn-export btn-export-pdf"
+               target="_blank">
+                <span>▤</span>
+                Export PDF
+            </a>
         </div>
 
         <div class="table-responsive">

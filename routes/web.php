@@ -1,10 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ParticipantController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AuditLogController;
 
 
 // ==========================================
@@ -115,8 +117,8 @@ Route::get('/courses/{course}/availability', [EnrollmentController::class, 'avai
 
 
 // ==========================================
-// PENDAFTARAN INTERNAL (MEETING 12)
-// KHUSUS ADMIN DAN OPERATOR
+// PENDAFTARAN INTERNAL
+// ADMIN DAN OPERATOR
 // ==========================================
 
 Route::middleware(['auth', 'role:admin,operator'])->group(function () {
@@ -126,6 +128,40 @@ Route::middleware(['auth', 'role:admin,operator'])->group(function () {
 
     Route::post('/pendaftaran-internal', [EnrollmentController::class, 'storeInternal'])
         ->name('enrollments.internal.store');
+
+});
+
+
+// ==========================================
+// EXPORT DATA CSV DAN PDF
+// ADMIN DAN OPERATOR
+// LETAKKAN SEBELUM ROUTE RESOURCE
+// ==========================================
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    // EXPORT KURSUS
+    Route::get('/courses/export/csv', [ExportController::class, 'coursesCsv'])
+        ->name('courses.export.csv');
+
+    Route::get('/courses/export/pdf', [ExportController::class, 'coursesPdf'])
+        ->name('courses.export.pdf');
+
+
+    // EXPORT PESERTA
+    Route::get('/participants/export/csv', [ExportController::class, 'participantsCsv'])
+        ->name('participants.export.csv');
+
+    Route::get('/participants/export/pdf', [ExportController::class, 'participantsPdf'])
+        ->name('participants.export.pdf');
+
+
+    // EXPORT PENDAFTARAN
+    Route::get('/enrollments/export/csv', [ExportController::class, 'enrollmentsCsv'])
+        ->name('enrollments.export.csv');
+
+    Route::get('/enrollments/export/pdf', [ExportController::class, 'enrollmentsPdf'])
+        ->name('enrollments.export.pdf');
 
 });
 
@@ -187,6 +223,19 @@ Route::middleware(['auth', 'role:admin,operator'])->group(function () {
 Route::delete('/participants/{participant}', [ParticipantController::class, 'destroy'])
     ->middleware(['auth', 'role:admin'])
     ->name('participants.destroy');
+
+
+// ==========================================
+// AUDIT LOG
+// ADMIN DAN OPERATOR
+// ==========================================
+
+Route::middleware(['auth', 'role:admin,operator'])->group(function () {
+
+    Route::get('/audit-logs', [AuditLogController::class, 'index'])
+        ->name('audit-logs.index');
+
+});
 
 
 // ==========================================

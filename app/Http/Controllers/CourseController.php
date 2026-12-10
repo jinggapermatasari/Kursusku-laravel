@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CourseController extends Controller
 {
@@ -47,10 +48,22 @@ class CourseController extends Controller
         return view('courses.create');
     }
 
-    // Menyimpan kursus
+    // Menyimpan kursus beserta gambar
     public function store(StoreCourseRequest $request)
     {
-        Course::create($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('cover')) {
+            $data['cover'] = $request->file('cover')
+                ->store('courses/covers', 'public');
+        }
+
+        if ($request->hasFile('icon')) {
+            $data['icon'] = $request->file('icon')
+                ->store('courses/icons', 'public');
+        }
+
+        Course::create($data);
 
         return redirect()
             ->route('courses.index')
@@ -69,12 +82,32 @@ class CourseController extends Controller
         return view('courses.edit', compact('course'));
     }
 
-    // Memperbarui kursus
+    // Memperbarui kursus beserta gambar
     public function update(
         UpdateCourseRequest $request,
         Course $course
     ) {
-        $course->update($request->validated());
+        $data = $request->validated();
+
+        if ($request->hasFile('cover')) {
+            if ($course->cover) {
+                Storage::disk('public')->delete($course->cover);
+            }
+
+            $data['cover'] = $request->file('cover')
+                ->store('courses/covers', 'public');
+        }
+
+        if ($request->hasFile('icon')) {
+            if ($course->icon) {
+                Storage::disk('public')->delete($course->icon);
+            }
+
+            $data['icon'] = $request->file('icon')
+                ->store('courses/icons', 'public');
+        }
+
+        $course->update($data);
 
         return redirect()
             ->route('courses.show', $course)
@@ -84,7 +117,6 @@ class CourseController extends Controller
     // Menghapus kursus (KHUSUS ADMIN)
     public function destroy(Course $course)
     {
-        // Pastikan hanya Admin yang bisa menghapus
         abort_unless(
             auth()->user()?->isAdmin(),
             403,
@@ -98,6 +130,14 @@ class CourseController extends Controller
                     'error',
                     'Kursus tidak dapat dihapus karena sudah memiliki pendaftar.'
                 );
+        }
+
+        if ($course->cover) {
+            Storage::disk('public')->delete($course->cover);
+        }
+
+        if ($course->icon) {
+            Storage::disk('public')->delete($course->icon);
         }
 
         $course->delete();

@@ -30,15 +30,55 @@ class EnrollmentController extends Controller
 
     /**
      * Menampilkan laporan enrollment.
+     * Mendukung pencarian, filter status, dan pagination.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $search = trim((string) $request->query('q'));
+        $status = trim((string) $request->query('status'));
+
+        $allowedStatuses = [
+            'registered',
+        ];
+
         $enrollments = Enrollment::with([
             'participant',
             'course',
-        ])->latest()->get();
+        ])
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
 
-        return view('enrollments.index', compact('enrollments'));
+                    // Pencarian nama dan email enrollment.
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+
+                        // Pencarian data peserta.
+                        ->orWhereHas('participant', function ($participant) use ($search) {
+                            $participant->where('name', 'like', "%{$search}%")
+                                ->orWhere('email', 'like', "%{$search}%");
+                        })
+
+                        // Pencarian nama kursus.
+                        ->orWhereHas('course', function ($course) use ($search) {
+                            $course->where('name', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->when(
+                in_array($status, $allowedStatuses, true),
+                function ($query) use ($status) {
+                    $query->where('status', $status);
+                }
+            )
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('enrollments.index', compact(
+            'enrollments',
+            'search',
+            'status'
+        ));
     }
 
     /**

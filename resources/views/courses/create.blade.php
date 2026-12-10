@@ -42,7 +42,7 @@
     }
 
     .form-group {
-        margin-bottom: 20px;
+        margin-bottom: 22px;
     }
 
     .form-group label {
@@ -61,6 +61,7 @@
         border-radius: 8px;
         outline: none;
         box-sizing: border-box;
+        font-family: inherit;
     }
 
     .form-group input:focus,
@@ -70,10 +71,55 @@
         box-shadow: 0 0 0 3px rgba(112,28,53,.1);
     }
 
+    .upload-box {
+        border: 2px dashed #d9b9c4;
+        border-radius: 12px;
+        padding: 22px;
+        background: #fffafa;
+        text-align: center;
+    }
+
+    .upload-icon {
+        font-size: 32px;
+        color: #701c35;
+        margin-bottom: 8px;
+    }
+
+    .upload-box p {
+        color: #80616c;
+        font-size: 13px;
+        margin: 7px 0 14px;
+    }
+
+    .upload-box input {
+        border: none;
+        padding: 8px;
+        background: white;
+    }
+
+    .image-preview {
+        display: none;
+        margin: 15px auto 0;
+        max-width: 100%;
+        border-radius: 10px;
+        object-fit: cover;
+        border: 1px solid #eadde1;
+    }
+
+    .cover-preview {
+        width: 100%;
+        max-height: 220px;
+    }
+
+    .icon-preview {
+        width: 110px;
+        height: 110px;
+    }
+
     .form-actions {
         display: flex;
         gap: 12px;
-        margin-top: 25px;
+        margin-top: 28px;
         flex-wrap: wrap;
     }
 
@@ -132,7 +178,7 @@
 
         <div class="form-header">
             <h2>Tambah Kursus</h2>
-            <p>Lengkapi informasi kursus baru di KursusKu.</p>
+            <p>Lengkapi informasi, foto, dan icon kursus baru di KursusKu.</p>
         </div>
 
         <div class="form-card">
@@ -149,20 +195,18 @@
                 </div>
             @endif
 
-            <form action="{{ route('courses.store') }}" method="POST">
+            <form action="{{ route('courses.store') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
                 @csrf
 
                 <div class="form-group">
                     <label for="code">Kode Kursus</label>
-                    <input
-                        type="text"
-                        id="code"
-                        name="code"
+                    <input type="text" id="code" name="code"
                         value="{{ old('code') }}"
                         class="{{ $errors->has('code') ? 'input-error' : '' }}"
-                        placeholder="Contoh: WEB-02"
-                        required
-                    >
+                        placeholder="Contoh: WEB-02" required>
                     @error('code')
                         <div class="error-text">{{ $message }}</div>
                     @enderror
@@ -170,47 +214,66 @@
 
                 <div class="form-group">
                     <label for="name">Nama Kursus</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
+                    <input type="text" id="name" name="name"
                         value="{{ old('name') }}"
                         class="{{ $errors->has('name') ? 'input-error' : '' }}"
-                        placeholder="Masukkan nama kursus"
-                        required
-                    >
+                        placeholder="Masukkan nama kursus" required>
                     @error('name')
                         <div class="error-text">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="form-group">
-                    <label for="description">Deskripsi</label>
-                    <textarea
-                        id="description"
-                        name="description"
-                        rows="3"
+                    <label for="description">Deskripsi Kursus</label>
+                    <textarea id="description" name="description" rows="4"
                         class="{{ $errors->has('description') ? 'input-error' : '' }}"
-                        placeholder="Deskripsi kursus"
-                        required
-                    >{{ old('description') }}</textarea>
+                        placeholder="Jelaskan materi dan manfaat kursus..."
+                        required>{{ old('description') }}</textarea>
                     @error('description')
                         <div class="error-text">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="form-group">
+                    <label for="cover">Foto Cover Kursus</label>
+                    <div class="upload-box">
+                        <div class="upload-icon">🖼️</div>
+                        <strong>Upload Foto Cover</strong>
+                        <p>Pilih gambar untuk menjadi sampul kursus.</p>
+                        <input type="file" id="cover" name="cover"
+                            accept="image/*"
+                            onchange="previewImage(this, 'coverPreview')">
+                        <img id="coverPreview" class="image-preview cover-preview"
+                            alt="Preview foto cover">
+                    </div>
+                    @error('cover')
+                        <div class="error-text">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="icon">Icon Kursus</label>
+                    <div class="upload-box">
+                        <div class="upload-icon">✨</div>
+                        <strong>Upload Icon Kursus</strong>
+                        <p>Pilih gambar icon untuk mewakili kategori kursus.</p>
+                        <input type="file" id="icon" name="icon"
+                            accept="image/*"
+                            onchange="previewImage(this, 'iconPreview')">
+                        <img id="iconPreview" class="image-preview icon-preview"
+                            alt="Preview icon kursus">
+                    </div>
+                    @error('icon')
+                        <div class="error-text">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="form-group">
                     <label for="fee">Biaya Kursus (Rp)</label>
-                    <input
-                        type="number"
-                        id="fee"
-                        name="fee"
-                        value="{{ old('fee') }}"
-                        min="0"
+                    <input type="number" id="fee" name="fee"
+                        value="{{ old('fee') }}" min="0"
                         class="{{ $errors->has('fee') ? 'input-error' : '' }}"
-                        placeholder="Contoh: 150000"
-                        required
-                    >
+                        placeholder="Contoh: 150000" required>
                     @error('fee')
                         <div class="error-text">{{ $message }}</div>
                     @enderror
@@ -218,16 +281,10 @@
 
                 <div class="form-group">
                     <label for="quota">Jumlah Kuota Kursi</label>
-                    <input
-                        type="number"
-                        id="quota"
-                        name="quota"
-                        value="{{ old('quota') }}"
-                        min="1"
+                    <input type="number" id="quota" name="quota"
+                        value="{{ old('quota') }}" min="1"
                         class="{{ $errors->has('quota') ? 'input-error' : '' }}"
-                        placeholder="Contoh: 20"
-                        required
-                    >
+                        placeholder="Contoh: 20" required>
                     @error('quota')
                         <div class="error-text">{{ $message }}</div>
                     @enderror
@@ -235,14 +292,10 @@
 
                 <div class="form-group">
                     <label for="start_date">Tanggal Mulai</label>
-                    <input
-                        type="date"
-                        id="start_date"
-                        name="start_date"
+                    <input type="date" id="start_date" name="start_date"
                         value="{{ old('start_date') }}"
                         class="{{ $errors->has('start_date') ? 'input-error' : '' }}"
-                        required
-                    >
+                        required>
                     @error('start_date')
                         <div class="error-text">{{ $message }}</div>
                     @enderror
@@ -250,28 +303,13 @@
 
                 <div class="form-group">
                     <label for="status">Status Kursus</label>
-                    <select
-                        id="status"
-                        name="status"
+                    <select id="status" name="status"
                         class="{{ $errors->has('status') ? 'input-error' : '' }}"
-                        required
-                    >
+                        required>
                         <option value="">-- Pilih Status --</option>
-
-                        <option value="open"
-                            {{ old('status') == 'open' ? 'selected' : '' }}>
-                            Open
-                        </option>
-
-                        <option value="draft"
-                            {{ old('status') == 'draft' ? 'selected' : '' }}>
-                            Draft
-                        </option>
-
-                        <option value="closed"
-                            {{ old('status') == 'closed' ? 'selected' : '' }}>
-                            Closed
-                        </option>
+                        <option value="open" {{ old('status') == 'open' ? 'selected' : '' }}>Open</option>
+                        <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                        <option value="closed" {{ old('status') == 'closed' ? 'selected' : '' }}>Closed</option>
                     </select>
                     @error('status')
                         <div class="error-text">{{ $message }}</div>
@@ -292,5 +330,34 @@
         </div>
     </div>
 </div>
+
+<script>
+    function previewImage(input, previewId) {
+        const preview = document.getElementById(previewId);
+
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+
+            if (!file.type.startsWith('image/')) {
+                alert('Silakan pilih file gambar.');
+                input.value = '';
+                preview.style.display = 'none';
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            };
+
+            reader.readAsDataURL(file);
+        } else {
+            preview.src = '';
+            preview.style.display = 'none';
+        }
+    }
+</script>
 
 @endsection

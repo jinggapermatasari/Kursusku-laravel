@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Course;
+use App\Models\Participant;
+use App\Models\Enrollment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Carbon\Carbon;
 
 class AuthController extends Controller
 {
@@ -49,8 +53,8 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        // Semua akun yang mendaftar sendiri otomatis menjadi operator.
-        // Role admin hanya diberikan secara manual oleh pengelola.
+        // Akun yang mendaftar sendiri menjadi operator.
+        // Role admin diberikan secara manual oleh pengelola.
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -65,10 +69,74 @@ class AuthController extends Controller
             ->with('success', 'Akun berhasil dibuat. Selamat datang di KursusKu!');
     }
 
-    // DASHBOARD
+    // DASHBOARD DAN ADVANCED ANALYTICS
     public function dashboard()
     {
-        return view('auth.dashboard');
+        // =====================================
+        // 1. DATA KPI
+        // =====================================
+
+        $totalCourses = Course::count();
+
+        $totalParticipants = Participant::count();
+
+        $totalEnrollments = Enrollment::count();
+
+
+        // =====================================
+        // 2. GRAFIK PENDAFTARAN PER KURSUS
+        // =====================================
+
+        $enrollmentsPerCourse = Enrollment::query()
+            ->join('courses', 'enrollments.course_id', '=', 'courses.id')
+            ->select('courses.name as course_name')
+            ->selectRaw('COUNT(enrollments.id) as total')
+            ->groupBy('courses.id', 'courses.name')
+            ->orderByDesc('total')
+            ->get();
+
+
+        // =====================================
+        // 3. GRAFIK TREN PENDAFTARAN 6 BULAN
+        // =====================================
+
+        $trendLabels = [];
+        $trendData = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+
+            $month = Carbon::now()
+                ->subMonths($i)
+                ->startOfMonth();
+
+            $total = Enrollment::whereYear(
+                    'created_at',
+                    $month->year
+                )
+                ->whereMonth(
+                    'created_at',
+                    $month->month
+                )
+                ->count();
+
+            $trendLabels[] = $month->translatedFormat('M Y');
+
+            $trendData[] = $total;
+        }
+
+
+        // =====================================
+        // 4. KIRIM DATA KE HALAMAN DASHBOARD
+        // =====================================
+
+        return view('auth.dashboard', compact(
+            'totalCourses',
+            'totalParticipants',
+            'totalEnrollments',
+            'enrollmentsPerCourse',
+            'trendLabels',
+            'trendData'
+        ));
     }
 
     // PROFIL

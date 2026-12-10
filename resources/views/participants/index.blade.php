@@ -120,6 +120,60 @@
     .btn-delete:hover {
         text-decoration: underline;
     }
+
+    /* Tombol Export */
+    .export-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .btn-export {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 15px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .2s ease;
+    }
+
+    .btn-export-csv {
+        background: #edf7ef;
+        color: #24743a;
+        border: 1px solid #cce8d2;
+    }
+
+    .btn-export-csv:hover {
+        background: #dcefe0;
+        color: #185b2b;
+    }
+
+    .btn-export-pdf {
+        background: #fff0f0;
+        color: #a3212b;
+        border: 1px solid #f0cfd2;
+    }
+
+    .btn-export-pdf:hover {
+        background: #fce0e2;
+        color: #80151e;
+    }
+
+    @media (max-width: 576px) {
+        .participant-card {
+            padding: 15px;
+        }
+
+        .export-actions {
+            justify-content: flex-start;
+        }
+    }
 </style>
 
 <div class="participant-page">
@@ -186,6 +240,22 @@
                 </div>
             </div>
         </form>
+
+        {{-- Tombol Export --}}
+        <div class="export-actions">
+            <a href="{{ route('participants.export.csv', request()->query()) }}"
+               class="btn-export btn-export-csv">
+                <span>↓</span>
+                Export CSV
+            </a>
+
+            <a href="{{ route('participants.export.pdf', request()->query()) }}"
+               class="btn-export btn-export-pdf"
+               target="_blank">
+                <span>▤</span>
+                Export PDF
+            </a>
+        </div>
 
         <div class="table-responsive">
             <table class="table participant-table align-middle">

@@ -318,7 +318,6 @@
             </p>
 
             <div class="login-caption">
-                PREMIUM LEARNING
             </div>
         </div>
 

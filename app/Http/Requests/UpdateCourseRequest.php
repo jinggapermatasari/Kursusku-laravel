@@ -30,6 +30,25 @@ class UpdateCourseRequest extends FormRequest
             'quota' => 'required|integer|min:1|max:500',
             'start_date' => 'required|date',
             'status' => 'required|in:draft,open,closed',
+
+            // Upload cover saat edit
+            'cover' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+
+            // Upload icon saat edit
+            'icon' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:1024',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'cover.image' => 'Cover harus berupa gambar.',
+            'cover.mimes' => 'Cover harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'cover.max' => 'Ukuran cover maksimal 2 MB.',
+
+            'icon.image' => 'Icon harus berupa gambar.',
+            'icon.mimes' => 'Icon harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'icon.max' => 'Ukuran icon maksimal 1 MB.',
         ];
     }
 }
